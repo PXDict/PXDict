@@ -15,7 +15,7 @@
     "@better-auth/passkey": "1.7.28",
     "@pxdict/shared": "*",
     "better-auth": "1.7.28",
-    "preact": "^11.2.0",
+    "preact": "^11.3.0",
     "uqr": "^0.1.3",
     "workbox-cacheable-response": "^7.4.1",
     "workbox-core": "^7.4.1",
