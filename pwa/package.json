@@ -28,7 +28,7 @@
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",
     "jsdom": "^31.0.1",
-    "vite": "^8.3.8",
+    "vite": "^8.4.1",
     "vite-plugin-pwa": "^2.0.0"
   }
 }
