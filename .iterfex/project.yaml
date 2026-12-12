@@ -1,0 +1,40 @@
+# iterfex project configuration. The engine reads this file from the base branch commit,
+# never from a worktree: commit changes to main before they take effect.
+config_schema_version: 1
+requires_iterfex: "26.1.1-dev.1"
+base_branch: "main"
+merge_mode: no-ff                 # no-ff | ff-only | squash
+
+# Engine-run commands (shell syntax). Setup runs once per task before the baseline test run,
+# with network; the test command decides whether an implementation passes.
+setup_command: "npm ci"
+# setup_timeout: 900
+test_command: "npm test"
+test_timeout: 900
+# Changes to existing files matching these are flagged for human review.
+test_paths: ["**/*.test.*", "**/*.spec.*", "**/__tests__/**"]
+# Tests already failing on the base branch block every task unless verify may ignore them:
+# no_new_failures passes when only those fail, read from a JUnit XML report that
+# test_command writes (e.g. pytest --junitxml=build/junit.xml). Ignore it in .gitignore.
+# test_policy: no_new_failures      # default: exit_zero
+# test_report: build/junit.xml
+# format_command: "npx prettier -w ."
+# format_timeout: 300
+
+# Added to the default protected paths (.iterfex/**, .github/workflows/**, AGENTS.md,
+# CLAUDE.md, .claude/**, .codex/**, .mcp.json). Also see .iterfex/protected-paths.
+protected_paths: []
+
+limits:
+  max_plan_rounds: 3
+  max_impl_attempts: 2
+  max_review_rounds: 2
+
+# Profiles are defined by iterfex (iterfex doctor lists them). network: false is enforced
+# only where the tool can (see iterfex doctor and the evidence pack).
+roles:
+  planner:     {profile: claude-sub, fallback: [codex-sub]}
+  implementer: {profile: codex-sub, fallback: [claude-sub]}
+  reviewer:    {profile: claude-sub, fallback: [codex-sub]}
+
+# second_reviewer: {enabled: true, profile: codex-sub}

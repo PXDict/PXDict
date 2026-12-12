@@ -1,0 +1,2 @@
+# Extra protected paths for iterfex, gitignore syntax, one pattern per line.
+# An agent change to a protected path makes the task need human review before merge.
