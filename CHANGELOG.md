@@ -117,7 +117,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   production checklist from the original design, translated into `docs/operations.md`.
 
 ### Changed
-- Reference wuDict version is v3.7.11 (v3.7.12 is only a pre-release).
+- Reference wuDict version is v3.7.11. wuDict v3.7.12 is a stable release (2026-12-07), and the contract tests accept its different `/api/suggest` word order.
 - The first Go gateway skeleton was replaced by TypeScript; Cloudflare Access is no longer part of the
   design (PXDict accounts are the only login layer).
 - Target runtime is Node.js 26 LTS (`.nvmrc`, `engines >=26.13.0`, esbuild target `node26`,
@@ -137,3 +137,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   `eslint` 10.15.0 → 10.17.0, `globals` 17.14.0 → 17.15.0, `typescript-eslint` 8.74.0 → 8.75.0,
   `better-auth` and `@better-auth/passkey` 1.7.28 → 1.7.30, `nodemailer` 10.6.1 → 10.6.6,
   `preact` 11.2.0 → 11.3.0, `jsdom` 31.0.1 → 31.2.0, and `vite` 8.3.8 → 8.4.2.
+- Overrode `cross-spawn` from 7.0.6 to 7.1.2 for `eslint` and `foreground-child` to address
+  GHSA-w3gc-668g-rf8f, GHSA-ghv9-86vm-4v8m and GHSA-m6qr-m48x-3xhh, which were fixed in 7.1.1.
