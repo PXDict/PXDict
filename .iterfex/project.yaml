@@ -8,6 +8,8 @@ merge_mode: no-ff                 # no-ff | ff-only | squash
 # Engine-run commands (shell syntax). Setup runs once per task before the baseline test run,
 # with network; the test command decides whether an implementation passes.
 setup_command: "npm ci"
+dependency_files: [package.json, "*/package.json", package-lock.json]
+dependency_command: "npm install"
 # setup_timeout: 900
 test_command: "npm test"
 test_timeout: 900
