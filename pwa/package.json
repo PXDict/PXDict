@@ -12,10 +12,10 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@better-auth/passkey": "1.7.28",
+    "@better-auth/passkey": "1.7.30",
     "@pxdict/shared": "*",
-    "better-auth": "1.7.28",
-    "preact": "^11.2.0",
+    "better-auth": "1.7.30",
+    "preact": "^11.3.0",
     "uqr": "^0.1.3",
     "workbox-cacheable-response": "^7.4.1",
     "workbox-core": "^7.4.1",
@@ -27,8 +27,8 @@
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",
-    "jsdom": "^31.0.1",
-    "vite": "^8.3.8",
+    "jsdom": "^31.2.0",
+    "vite": "^8.4.2",
     "vite-plugin-pwa": "^2.0.0"
   }
 }
