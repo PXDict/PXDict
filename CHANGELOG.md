@@ -122,3 +122,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   design (PXDict accounts are the only login layer).
 - Target runtime is Node.js 26 LTS (`.nvmrc`, `engines >=26.13.0`, esbuild target `node26`,
   `@types/node` 26, planned `node:26-alpine` image).
+- Test runner Vitest updated to 5.1.2.
