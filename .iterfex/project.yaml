@@ -11,7 +11,14 @@ setup_command: "npm ci"
 dependency_files: [package.json, "*/package.json", package-lock.json]
 dependency_command: "npm install"
 # setup_timeout: 900
-test_command: "npm run typecheck && npm run lint && npm test"
+# Mirrors the CI "TypeScript" job (.github/workflows/ci.yml): generated files, migrations,
+# typecheck, lint, tests, build. The engine commits the attempt before this runs.
+test_command: >-
+  npm run gen:api -- --check
+  && node gateway/scripts/gen-auth-schema.mjs --check
+  && npm run db:generate -w @pxdict/gateway
+  && test -z "$(git status --porcelain gateway/drizzle)"
+  && npm run typecheck && npm run lint && npm test && npm run build
 test_timeout: 900
 # Changes to existing files matching these are flagged for human review.
 test_paths: ["**/*.test.*", "**/*.spec.*", "**/__tests__/**"]
