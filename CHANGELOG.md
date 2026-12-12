@@ -117,7 +117,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   production checklist from the original design, translated into `docs/operations.md`.
 
 ### Changed
-- Reference wuDict version is v3.7.11 (v3.7.12 is only a pre-release).
+- Reference wuDict version is v3.7.11. wuDict v3.7.12 is a stable release (2026-12-07), and the contract tests accept its different `/api/suggest` word order.
 - The first Go gateway skeleton was replaced by TypeScript; Cloudflare Access is no longer part of the
   design (PXDict accounts are the only login layer).
 - Target runtime is Node.js 26 LTS (`.nvmrc`, `engines >=26.13.0`, esbuild target `node26`,

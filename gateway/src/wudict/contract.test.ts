@@ -164,7 +164,10 @@ describe.skipIf(!bin)("contract with the real wuDict", () => {
   it("/api/suggest needs the token, which the gateway adds", async () => {
     const res = await app.request("/api/suggest?q=hel");
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ words: ["hello", "help"] });
+    const body = (await res.json()) as { words: string[] };
+    expect(Object.keys(body)).toEqual(["words"]);
+    // wuDict changed the suggestion order between v3.7.11 and v3.7.12, so check the set of words.
+    expect([...body.words].sort()).toEqual(["hello", "help"]);
   });
 
   it("article resources are signed (/r/) and load without a session (Q7)", async () => {
