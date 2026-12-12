@@ -22,7 +22,8 @@
   "overrides": {
     "openapi-typescript": {
       "typescript": "$typescript"
-    }
+    },
+    "cross-spawn": "7.1.2"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
