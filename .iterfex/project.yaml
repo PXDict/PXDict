@@ -11,7 +11,7 @@ setup_command: "npm ci"
 dependency_files: [package.json, "*/package.json", package-lock.json]
 dependency_command: "npm install"
 # setup_timeout: 900
-test_command: "npm test"
+test_command: "npm run typecheck && npm run lint && npm test"
 test_timeout: 900
 # Changes to existing files matching these are flagged for human review.
 test_paths: ["**/*.test.*", "**/*.spec.*", "**/__tests__/**"]
