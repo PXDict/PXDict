@@ -193,7 +193,8 @@ as_body() {
 as_body /api/dicts '"name":"PXDict Smoke"'
 as_body /api/dicts '^[^/]*$'
 as_body "/api/search?q=hello&mode=exact" '"Headword":"hello".*a greeting'
-as_body "/api/suggest?q=hel" '"words":\["hello","help"\]'
+# wuDict changed the suggestion order between v3.7.11 and v3.7.12. Accept exactly these two words in either order.
+as_body "/api/suggest?q=hel" '"words":\[("hello","help"|"help","hello")\]'
 got="$(as admin -o /dev/null -D - "$base/api/search?q=hello" | tr -d '\r' | grep -i '^content-type:' || true)"
 if grep -qi 'application/x-ndjson' <<<"$got"; then pass "/api/search content-type"; else fail "/api/search content-type: ${got:-missing}"; fi
 
