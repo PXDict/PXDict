@@ -19,6 +19,10 @@ updates:
         patterns: ["better-auth", "@better-auth/*"]
       dev-dependencies:
         dependency-type: development
+    ignore:
+      # TypeScript 7 waits for a typescript-eslint release that accepts it (CHANGELOG "Changed").
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: docker
     directory: /
     schedule: { interval: weekly }

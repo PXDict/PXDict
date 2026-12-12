@@ -122,3 +122,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   design (PXDict accounts are the only login layer).
 - Target runtime is Node.js 26 LTS (`.nvmrc`, `engines >=26.13.0`, esbuild target `node26`,
   `@types/node` 26, planned `node:26-alpine` image).
+- Test runner Vitest updated to 5.1.2.
+- Gateway web framework Hono updated from 4.13.21 to 5.0.1 (ESM only, Node.js >= 22.12).
+  `c.req.json()` now returns `unknown`, which `readJson` already validates with zod. `c.json()` throws
+  on non-serializable values, and non-`Error` throws reach `app.onError`. The gateway uses trailing
+  `/*` wildcards and runs on `@hono/node-server` 2.1.11, which supports Hono 5. The gateway uses
+  neither Hono's signed cookies, which now include the cookie name, nor its relocated `@hono/*`
+  runtime adapters or removed APIs.
+- TypeScript stays on 6.0.3. TypeScript 7.0.2 ships a native compiler without the JavaScript compiler
+  API. `typescript-eslint` 8.75.0 requires `typescript >=4.8.4 <6.1.0`, and
+  `openapi-typescript` 7.13.0 declares `typescript ^5.x`, which the project already overrides.
+  Revisit when `typescript-eslint` supports TypeScript 7. Dependabot ignores TypeScript majors until then.
+- Updated dependencies within their current majors. `@types/node` 26.6.10 → 26.6.12,
+  `eslint` 10.15.0 → 10.17.0, `globals` 17.14.0 → 17.15.0, `typescript-eslint` 8.74.0 → 8.75.0,
+  `better-auth` and `@better-auth/passkey` 1.7.28 → 1.7.30, `nodemailer` 10.6.1 → 10.6.6,
+  `preact` 11.2.0 → 11.3.0, `jsdom` 31.0.1 → 31.2.0, and `vite` 8.3.8 → 8.4.2.
