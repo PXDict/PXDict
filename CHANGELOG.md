@@ -133,3 +133,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   API. `typescript-eslint` 8.75.0 requires `typescript >=4.8.4 <6.1.0`, and
   `openapi-typescript` 7.13.0 declares `typescript ^5.x`, which the project already overrides.
   Revisit when `typescript-eslint` supports TypeScript 7.
+- Updated dependencies within their current majors. `@types/node` 26.6.10 → 26.6.12,
+  `eslint` 10.15.0 → 10.17.0, `globals` 17.14.0 → 17.15.0, `typescript-eslint` 8.74.0 → 8.75.0,
+  `better-auth` and `@better-auth/passkey` 1.7.28 → 1.7.30, `nodemailer` 10.6.1 → 10.6.6,
+  `preact` 11.2.0 → 11.3.0, `jsdom` 31.0.1 → 31.2.0, and `vite` 8.3.8 → 8.4.2.
